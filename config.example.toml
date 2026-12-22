@@ -1,0 +1,17 @@
+# Held together with each key below: any of ctrl, alt, shift, cmd.
+modifiers = "ctrl+alt+shift+cmd"
+
+# Pressing the shortcut of the app already in front hides it.
+hide_if_active = true
+
+# key = app name, or a full path to an .app
+[apps]
+i = "iTerm"
+h = "Google Chrome"
+c = "Visual Studio Code"
+f = "ForkLift"
+v = "MacVim"
+l = "Slack"
+r = "Singlebox"
+g = "GoLand"
+m = "Mimestream"
