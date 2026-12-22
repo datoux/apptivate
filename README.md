@@ -13,7 +13,7 @@ Quit Apptivate and remove it from your login items, then:
 
     ./install.sh
 
-This installs the binary to `~/.cargo/bin`, creates the config if there is none,
+This installs the binary to `~/bin`, creates the config if there is none,
 and adds a LaunchAgent that starts aptivate at login.
 
 ## Configure
@@ -33,4 +33,4 @@ and restart:
 ## Uninstall
 
     launchctl bootout gui/$(id -u)/local.aptivate
-    rm ~/Library/LaunchAgents/local.aptivate.plist ~/.cargo/bin/aptivate
+    rm ~/Library/LaunchAgents/local.aptivate.plist ~/bin/aptivate

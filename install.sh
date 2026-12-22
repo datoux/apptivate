@@ -1,5 +1,5 @@
 #!/bin/sh
-# Builds aptivate, installs it to ~/.cargo/bin and starts it now and at login.
+# Builds aptivate, installs it to ~/bin and starts it now and at login.
 # Safe to re-run after an update; an existing config is kept.
 set -eu
 cd "$(dirname "$0")"
@@ -11,12 +11,14 @@ if pgrep -xq Apptivate; then
 fi
 
 label=local.aptivate
-bin="$HOME/.cargo/bin/aptivate"
+bin="$HOME/bin/aptivate"
 config="$HOME/.config/aptivate/config.toml"
 plist="$HOME/Library/LaunchAgents/$label.plist"
 log="$HOME/Library/Logs/aptivate.log"
 
-cargo install --locked --path . --root "$HOME/.cargo"
+cargo build --release --locked
+mkdir -p "$(dirname "$bin")"
+install -m 755 target/release/aptivate "$bin"
 
 if [ ! -e "$config" ]; then
     mkdir -p "$(dirname "$config")"
